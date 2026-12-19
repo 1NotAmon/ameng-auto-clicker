@@ -1,0 +1,47 @@
+name: Windows build
+
+'on':
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\AmengAutoClicker.csproj
+
+      - name: Build
+        run: dotnet build .\AmengAutoClicker.csproj -c Release --no-restore
+
+      - name: Publish self-contained x64 release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          dotnet publish .\AmengAutoClicker.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:Version=$version -o .\publish
+          New-Item -ItemType Directory -Force .\release | Out-Null
+          Copy-Item .\publish\AmengAutoClicker.exe ".\release\AmengAutoClicker-$version-win-x64.exe"
+
+      - name: Upload release artifact
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmengAutoClicker-${{ github.ref_name }}-win-x64
+          path: .\release\AmengAutoClicker-*-win-x64.exe
+          if-no-files-found: error
+          retention-days: 30
