@@ -1,68 +1,54 @@
-# 阿孟萬能連點器 2.0
+# 阿孟萬能連點器 3.0 | Ameng Auto Clicker
 
-A bilingual, grayscale Windows auto-clicker built with Python, customtkinter, and pynput.
+Ameng Auto Clicker is a Windows desktop auto-clicker built with C# and .NET 8 WPF. The app UI is in English. This release replaces the repository's former Python application with the WPF application while preserving the existing input features and settings data.
 
-以 Python、customtkinter 與 pynput 製作的 Windows 連點工具。介面提供繁體中文／English，深淺主題採黑白灰配色；滑鼠與鍵盤輸入皆在本機執行。
+阿孟萬能連點器 3.0 是以 C#、.NET 8 與 WPF 製作的 Windows 桌面連點工具，程式介面維持英文。本版以 WPF 程式取代儲存庫原有的 Python 應用程式；既有滑鼠／鍵盤操作與本機設定資料格式予以保留。
 
-目前版本：`2.0.0`
+## Download
 
-## Download / 下載
+Download the latest self-contained Windows x64 executable from [GitHub Releases](https://github.com/1NotAmon/ameng-auto-clicker/releases/latest). The About page's **Check for updates** button opens the same Releases page. The executable does not require a separately installed .NET runtime.
 
-Windows 10 或更新版本、64 位元：可直接下載已通過封裝自測的單檔程式：[AmengClicker-2.0.0-Windows-x64.exe](https://github.com/1NotAmon/ameng-auto-clicker/raw/refs/heads/main/AmengClicker-2.0.0-Windows-x64.exe)。原始碼可由 GitHub 的 **Code → Download ZIP** 取得。
+## Features
 
-SHA-256：`C78D0A09F5A941E21F6CB9A9BD45A4E3241CEC7D0F1E8717D5610382926D6E00`
+- Repeats left- or right-button mouse clicks in single- or double-click mode.
+- Repeats a selected keyboard key, including letters, digits, function keys, and common navigation keys.
+- Configures a repeat interval from 1 to 3,600,000 milliseconds.
+- Keeps the main view focused on status, repeat interval, **Start / Pause**, and **Settings**.
+- Includes Clicking, Keybindings, Theme & Appearance, and About pages.
+- Records global shortcuts for Start/Pause, reset, and opening or closing Settings; conflicting bindings are rejected with a message.
+- Supports Light, Dark, and System themes; five accent palettes; four font families; and three text sizes.
+- Applies and persists preferences immediately.
+- Uses `SendInput`, `RegisterHotKey`, Windows virtual-key codes, DWM window-theme integration, and a centralized WPF Fluent motion system.
+- Respects the Windows client-area animation setting and offers an in-app motion toggle.
 
-此 EXE 未經程式碼簽署，Windows SmartScreen 可能顯示未知發行者警告。請只從此官方 repository 下載，並依自己的安全政策決定是否執行。
+Default shortcuts are `F6` for Start/Pause, `Ctrl + Alt + R` to restore preferences, and `Ctrl + Alt + S` to open or close Settings.
 
-## Features / 功能
+## Build from source
 
-- 滑鼠左鍵、右鍵、中鍵連點；支援鍵盤大多數一般按鍵與功能鍵。
-- 可設定連點間隔、次數上限（`0` 為不限次數）、單擊／雙擊與雙擊間隔。
-- 全域快捷鍵預設為 F6 開始／暫停、F7 立即停止，可自訂。
-- 繁體中文／English；跟隨 Windows 外觀或手動選擇深色／淺色，全介面只用黑、白、灰階。
-- 設定僅保存在本機 `%APPDATA%\AmengClicker2\settings.json`；程式不會上傳設定或輸入內容。
-
-## Run from source / 執行原始碼
-
-需要 Windows 與 Python 3.10 或更新版本。在 PowerShell 執行：
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python .\AmengClicker.py
-```
-
-`AmengClicker.py`、`monochrome.json` 與 `67.ico` 必須放在同一資料夾。
-
-## Build / 建置單檔 EXE
+Use Windows with the .NET 8 SDK. From the repository root:
 
 ```powershell
-pyinstaller --noconfirm --clean --onefile --windowed `
-  --name "阿孟萬能連點器2.0" `
-  --icon "67.ico" `
-  --add-data "67.ico;." `
-  --add-data "monochrome.json;." `
-  --collect-all customtkinter `
-  --hidden-import pynput.keyboard._win32 `
-  --hidden-import pynput.mouse._win32 `
-  .\AmengClicker.py
+dotnet restore .\AmengAutoClicker.csproj
+dotnet run --project .\AmengAutoClicker.csproj
+dotnet build .\AmengAutoClicker.csproj -c Release
 ```
 
-## Testing / 測試
+Publish a compressed, self-contained, single-file Windows x64 build:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -p "SmokeTest.py" -v
-python .\AmengClicker.py --smoke
+dotnet publish .\AmengAutoClicker.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o .\publish
 ```
 
-`--smoke` 只建立隱藏 UI，不會啟動全域輸入監聽或送出點擊。GitHub Actions 會在 Windows runner 執行語法與 smoke tests。
+The resulting executable is `publish\AmengAutoClicker.exe`. The GitHub Actions workflow builds the project on Windows and produces a release artifact for version tags.
 
-## Safety / 安全
+## Settings compatibility
 
-開始前請確認目標程式已取得焦點，並遵守該程式及服務的使用條款。極短間隔的實際速度會受 Windows 排程與目標程式影響。關閉程式會停止連點並解除鍵盤監聽。
+Settings remain at `%LOCALAPPDATA%\AmonClicker\settings.json` intentionally, so existing installations keep their preferences without migration. The preference fields and virtual-key values are unchanged.
 
-## License / 授權
+## Startup performance
 
-MIT License，詳見 `LICENSE`。
+A previous validation build on this workstation took about 24 seconds from launch until the main window appeared. Those measurements were not a controlled benchmark, and the startup status window appears after most .NET/WPF startup work. Renaming the app does not fix or establish an improvement in cold-start time; no performance fix is claimed in this release.
+
+## License and usage
+
+The application is distributed under the MIT License; see [LICENSE](LICENSE). Windows scheduling and the target application affect the actual repeat rate, so a 1 ms interval does not guarantee an exact 1 ms cadence. Windows also restricts lower-privilege applications from sending input to elevated applications. Follow the target application's rules; this tool does not bypass anti-cheat or other security controls.

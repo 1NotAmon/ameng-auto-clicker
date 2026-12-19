@@ -1,0 +1,278 @@
+<Window x:Class="AmonClicker.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings · Ameng Auto Clicker"
+        Width="1100" Height="790" MinWidth="920" MinHeight="650"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        PreviewKeyDown="SettingsWindow_PreviewKeyDown">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="244" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
+            <Grid Margin="20,24,16,20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,32" VerticalAlignment="Center">
+                    <Border Width="36" Height="36" Background="{StaticResource LogoTileBackgroundBrush}" BorderBrush="{StaticResource LogoTileBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="5" VerticalAlignment="Center">
+                        <Image Source="pack://application:,,,/Assets/AmengAutoClickerLogo.png" Stretch="Uniform" />
+                    </Border>
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Ameng Auto Clicker" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock Text="DESKTOP UTILITY" Style="{StaticResource CaptionText}" FontSize="9" />
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Row="1" Text="SETTINGS" Style="{StaticResource CaptionText}" FontWeight="SemiBold" Margin="8,0,0,10" />
+                <StackPanel Grid.Row="2">
+                    <Button x:Name="ClickingNavButton" Style="{StaticResource NavigationButtonStyle}" Tag="Selected" Click="ClickingNavButton_Click" AutomationProperties.Name="Clicking settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE962;" Style="{StaticResource FluentIconText}" Width="26" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="Clicking" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="KeybindingsNavButton" Style="{StaticResource NavigationButtonStyle}" Margin="0,4,0,0" Click="KeybindingsNavButton_Click" AutomationProperties.Name="Keybindings settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE765;" Style="{StaticResource FluentIconText}" Width="26" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="Keybindings" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AppearanceNavButton" Style="{StaticResource NavigationButtonStyle}" Margin="0,4,0,0" Click="AppearanceNavButton_Click" AutomationProperties.Name="Theme and appearance settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE790;" Style="{StaticResource FluentIconText}" Width="26" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="Theme &amp; Appearance" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="AboutNavButton" Style="{StaticResource NavigationButtonStyle}" Margin="0,4,0,0" Click="AboutNavButton_Click" AutomationProperties.Name="About settings">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE946;" Style="{StaticResource FluentIconText}" Width="26" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="About" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <Border Grid.Row="3" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="4,16,4,0">
+                    <TextBlock Text="Personalize input behavior, shortcuts and appearance." Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="32,26,32,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Margin="0,0,0,22">
+                <TextBlock x:Name="PageTitle" Text="Clicking" Style="{StaticResource PageTitleText}" />
+                <TextBlock x:Name="PageSubtitle" Text="Choose the input mode and repeat behavior." Style="{StaticResource SecondaryText}" Margin="1,5,0,0" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,10,8">
+                <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                    <StackPanel x:Name="ClickingPage">
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Input behavior" Style="{StaticResource CardTitleText}" />
+                                <TextBlock Text="Configure what Ameng Auto Clicker sends and how often it repeats." Style="{StaticResource SecondaryText}" Margin="0,5,0,20" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="18" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,18">
+                                        <TextBlock Text="Input mode" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="ModeCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="ClickPreferences_SelectionChanged">
+                                            <ComboBoxItem Content="Mouse" />
+                                            <ComboBoxItem Content="Keyboard" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,18">
+                                        <TextBlock Text="Repeat interval" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="42" /></Grid.ColumnDefinitions>
+                                            <TextBox x:Name="IntervalTextBox" Grid.Column="0" Style="{StaticResource TextBoxStyle}" Text="100" VerticalContentAlignment="Center" TextChanged="IntervalTextBox_TextChanged" LostKeyboardFocus="IntervalTextBox_LostKeyboardFocus" PreviewKeyDown="IntervalTextBox_PreviewKeyDown" AutomationProperties.Name="Repeat interval in milliseconds" />
+                                            <StackPanel Grid.Column="1" Margin="4,0,0,0">
+                                                <Button x:Name="IntervalUpButton" Content="&#xE70E;" FontFamily="{StaticResource FluentIconFontFamily}" FontSize="16" Height="19" MinHeight="0" Padding="0" Style="{StaticResource ButtonBaseStyle}" Click="IntervalUpButton_Click" AutomationProperties.Name="Increase repeat interval" />
+                                                <Button x:Name="IntervalDownButton" Content="&#xE70D;" FontFamily="{StaticResource FluentIconFontFamily}" FontSize="16" Height="19" MinHeight="0" Padding="0" Margin="0,2,0,0" Style="{StaticResource ButtonBaseStyle}" Click="IntervalDownButton_Click" AutomationProperties.Name="Decrease repeat interval" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <TextBlock Text="Milliseconds · 1 to 3,600,000" Style="{StaticResource CaptionText}" Margin="1,5,0,0" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,18">
+                                        <TextBlock Text="Mouse button" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="MouseButtonCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="ClickPreferences_SelectionChanged">
+                                            <ComboBoxItem Content="Left" /><ComboBoxItem Content="Right" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,18">
+                                        <TextBlock Text="Click type" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="ClickTypeCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="ClickPreferences_SelectionChanged">
+                                            <ComboBoxItem Content="Single" /><ComboBoxItem Content="Double" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="2" Grid.Column="0">
+                                        <TextBlock Text="Keyboard key" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="KeyCombo" Style="{StaticResource ComboBoxStyle}" DisplayMemberPath="Label" SelectedValuePath="VirtualKey" SelectionChanged="ClickPreferences_SelectionChanged" AutomationProperties.Name="Repeated keyboard key" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorderStyle}" Padding="20">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE946;" Style="{StaticResource FluentIconText}" Foreground="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
+                                <StackPanel>
+                                    <TextBlock Text="Input timing note" Style="{StaticResource CardTitleText}" FontSize="14" />
+                                    <TextBlock Text="The minimum interval is 1 ms. Actual timing depends on Windows scheduling and the target application." Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="KeybindingsPage" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Global shortcuts" Style="{StaticResource CardTitleText}" />
+                                <TextBlock Text="Select Record, then press the key combination you want to use." Style="{StaticResource SecondaryText}" Margin="0,5,0,18" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.2*" /><ColumnDefinition Width="1*" /><ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="12" /><RowDefinition Height="Auto" /><RowDefinition Height="12" /><RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Start / pause" Style="{StaticResource BodyText}" VerticalAlignment="Center" />
+                                    <TextBox x:Name="StartPauseDisplay" Grid.Row="0" Grid.Column="1" Style="{StaticResource TextBoxStyle}" IsReadOnly="True" Focusable="False" VerticalContentAlignment="Center" TextAlignment="Center" AutomationProperties.Name="Start or pause shortcut" />
+                                    <Button x:Name="StartPauseRecordButton" Grid.Row="0" Grid.Column="2" Content="Record" Style="{StaticResource ButtonBaseStyle}" Width="104" Margin="12,0,0,0" Click="RecordButton_Click" Tag="StartPause" AutomationProperties.Name="Record Start or pause shortcut" />
+                                    <TextBlock Grid.Row="2" Text="Reset all settings" Style="{StaticResource BodyText}" VerticalAlignment="Center" />
+                                    <TextBox x:Name="ResetSettingsDisplay" Grid.Row="2" Grid.Column="1" Style="{StaticResource TextBoxStyle}" IsReadOnly="True" Focusable="False" VerticalContentAlignment="Center" TextAlignment="Center" AutomationProperties.Name="Reset settings shortcut" />
+                                    <Button x:Name="ResetSettingsRecordButton" Grid.Row="2" Grid.Column="2" Content="Record" Style="{StaticResource ButtonBaseStyle}" Width="104" Margin="12,0,0,0" Click="RecordButton_Click" Tag="ResetSettings" AutomationProperties.Name="Record reset shortcut" />
+                                    <TextBlock Grid.Row="4" Text="Open / close Settings" Style="{StaticResource BodyText}" VerticalAlignment="Center" />
+                                    <TextBox x:Name="ToggleSettingsDisplay" Grid.Row="4" Grid.Column="1" Style="{StaticResource TextBoxStyle}" IsReadOnly="True" Focusable="False" VerticalContentAlignment="Center" TextAlignment="Center" AutomationProperties.Name="Open or close settings shortcut" />
+                                    <Button x:Name="ToggleSettingsRecordButton" Grid.Row="4" Grid.Column="2" Content="Record" Style="{StaticResource ButtonBaseStyle}" Width="104" Margin="12,0,0,0" Click="RecordButton_Click" Tag="ToggleSettings" AutomationProperties.Name="Record settings shortcut" />
+                                </Grid>
+                                <TextBlock x:Name="CaptureMessage" Text="Esc cancels recording." Style="{StaticResource SecondaryText}" Margin="0,16,0,0" AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+                        <WrapPanel>
+                            <Button Content="Restore shortcut defaults" Style="{StaticResource ButtonBaseStyle}" Margin="0,0,10,10" Click="RestoreShortcutDefaults_Click" />
+                            <Button Content="Restore all defaults" Style="{StaticResource ButtonBaseStyle}" Margin="0,0,10,10" Click="RestoreAllDefaults_Click" />
+                        </WrapPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="AppearancePage" Visibility="Collapsed">
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="Theme" Style="{StaticResource CardTitleText}" />
+                                <TextBlock Text="Choose how the app surfaces appear across windows." Style="{StaticResource SecondaryText}" Margin="0,5,0,18" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="1*" /><ColumnDefinition Width="1*" /></Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                        <TextBlock Text="Theme mode" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="ThemeCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="AppearanceCombo_SelectionChanged">
+                                            <ComboBoxItem Content="System" /><ComboBoxItem Content="Light" /><ComboBoxItem Content="Dark" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                                        <TextBlock Text="Accent color" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button x:Name="BlueSwatch" Style="{StaticResource SwatchButtonStyle}" Tag="Blue" ToolTip="Blue" AutomationProperties.Name="Blue accent" Click="PaletteButton_Click" />
+                                            <Button x:Name="VioletSwatch" Style="{StaticResource SwatchButtonStyle}" Tag="Violet" ToolTip="Violet" AutomationProperties.Name="Violet accent" Click="PaletteButton_Click" />
+                                            <Button x:Name="TealSwatch" Style="{StaticResource SwatchButtonStyle}" Tag="Teal" ToolTip="Teal" AutomationProperties.Name="Teal accent" Click="PaletteButton_Click" />
+                                            <Button x:Name="GreenSwatch" Style="{StaticResource SwatchButtonStyle}" Tag="Green" ToolTip="Green" AutomationProperties.Name="Green accent" Click="PaletteButton_Click" />
+                                            <Button x:Name="RoseSwatch" Style="{StaticResource SwatchButtonStyle}" Tag="Rose" ToolTip="Rose" AutomationProperties.Name="Rose accent" Click="PaletteButton_Click" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Typography" Style="{StaticResource CardTitleText}" />
+                                <TextBlock Text="Typography and motion options apply immediately to the entire app." Style="{StaticResource SecondaryText}" Margin="0,5,0,18" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="1*" /><ColumnDefinition Width="18" /><ColumnDefinition Width="1*" /></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="18" /><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <StackPanel Grid.Row="0" Grid.Column="0">
+                                        <TextBlock Text="Font family" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="FontFamilyCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="AppearanceCombo_SelectionChanged">
+                                            <ComboBoxItem Content="System" /><ComboBoxItem Content="Sans-serif" /><ComboBoxItem Content="Monospace" /><ComboBoxItem Content="Serif" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <StackPanel Grid.Row="0" Grid.Column="2">
+                                        <TextBlock Text="Text size" Style="{StaticResource SecondaryText}" Margin="0,0,0,7" />
+                                        <ComboBox x:Name="FontSizeCombo" Style="{StaticResource ComboBoxStyle}" SelectionChanged="AppearanceCombo_SelectionChanged">
+                                            <ComboBoxItem Content="Small" /><ComboBoxItem Content="Medium" /><ComboBoxItem Content="Large" />
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <Border Grid.Row="2" Grid.ColumnSpan="3" Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
+                                        <StackPanel>
+                                            <TextBlock Text="Aa 123" FontSize="{DynamicResource PreviewFontSize}" FontWeight="SemiBold" />
+                                            <TextBlock Text="Segoe UI Variable · Clear, consistent hierarchy" Style="{StaticResource SecondaryText}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Row="4" Grid.ColumnSpan="3" Background="{DynamicResource SurfaceSecondaryBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="16">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="In-app motion" Style="{StaticResource BodyText}" FontWeight="SemiBold" />
+                                                <TextBlock Text="Windows animation settings can reduce motion effects." Style="{StaticResource SecondaryText}" Margin="0,3,12,0" />
+                                            </StackPanel>
+                                            <CheckBox x:Name="MotionToggle" Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" VerticalAlignment="Center" Checked="MotionToggle_Changed" Unchecked="MotionToggle_Changed" AutomationProperties.Name="Enable in-app motion" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                        <StackPanel x:Name="AboutPage" Visibility="Collapsed">
+                            <Border Style="{StaticResource CardBorderStyle}">
+                            <StackPanel>
+                                <Border Width="56" Height="56" HorizontalAlignment="Left" Background="{StaticResource LogoTileBackgroundBrush}" BorderBrush="{StaticResource LogoTileBorderBrush}" BorderThickness="1" CornerRadius="12" Padding="8" Margin="0,0,0,20">
+                                    <Image Source="pack://application:,,,/Assets/AmengAutoClickerLogo.png" Stretch="Uniform" />
+                                </Border>
+                                <TextBlock Text="Ameng Auto Clicker" Style="{StaticResource SectionTitleText}" />
+                                <TextBlock Text="A focused Windows desktop input utility." Style="{StaticResource SecondaryText}" Margin="0,5,0,24" />
+                                <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,0,0,20" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="150" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /><RowDefinition Height="16" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Text="Version" Style="{StaticResource SecondaryText}" /><TextBlock Grid.Row="0" Grid.Column="1" Text="3.0.0" Style="{StaticResource BodyText}" />
+                                    <TextBlock Grid.Row="2" Text="Developer" Style="{StaticResource SecondaryText}" /><TextBlock Grid.Row="2" Grid.Column="1" Text="Amon" Style="{StaticResource BodyText}" />
+                                    <TextBlock Grid.Row="4" Text="Technology" Style="{StaticResource SecondaryText}" /><TextBlock Grid.Row="4" Grid.Column="1" Text="C# · .NET 8 · WPF" Style="{StaticResource BodyText}" />
+                                    <TextBlock Grid.Row="6" Text="Application license" Style="{StaticResource SecondaryText}" /><TextBlock Grid.Row="6" Grid.Column="1" Text="MIT License" Style="{StaticResource BodyText}" />
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                                    <Button Content="Check for updates" Style="{StaticResource ButtonBaseStyle}" Click="CheckForUpdates_Click" />
+                                    <TextBlock VerticalAlignment="Center" Margin="16,0,0,0">
+                                        <Hyperlink NavigateUri="https://dotnet.microsoft.com/en-us/dotnet_library_license.htm" RequestNavigate="LicenseLink_RequestNavigate">Microsoft .NET license information</Hyperlink>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Border Grid.Row="2" BorderBrush="{DynamicResource DividerBrush}" BorderThickness="0,1,0,0" Padding="0,16,0,0" Margin="0,18,0,0">
+                <Grid>
+                    <TextBlock Text="Changes are saved automatically." Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="Back to main view" Style="{StaticResource ButtonBaseStyle}" Padding="14,7" MinHeight="36" HorizontalAlignment="Right" Click="BackButton_Click" AutomationProperties.Name="Return to main view" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
